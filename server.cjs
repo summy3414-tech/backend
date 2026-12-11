@@ -91,12 +91,7 @@ app.post('/api/admin/login', (req, res) => {
     res.json({ success: false });
   }
 });
-// Frontend ko Backend se chalao
-app.use(express.static(path.join(__dirname, '../dist')));
 
-app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, '../dist', 'index.html'));
-});
 app.listen(process.env.PORT || 5000, () => {
   console.log('Backend chal gaya - Port 5000');
 });
