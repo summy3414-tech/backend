@@ -1,0 +1,14 @@
+{
+  "name": "backend",
+  "main": "server.cjs",
+  "scripts": {
+    "start": "node server.cjs"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "mongoose": "^9.13.3",
+    "nodemailer": "^10.6.5"
+  }
+}
