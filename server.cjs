@@ -57,20 +57,23 @@ app.post('/send-form', async (req, res) => {
     text: `Naam: ${name}\nPhone: ${phone}\nEmail: ${email}\nMessage: ${message}`
   };
 
-  try {
-     transporter.sendMail(mailOptions).catch(e => console.log("Email fail:",e.message));
-    let replyOptions = {
-  from: process.env.EMAIL_USER,
-  to: email,
-  subject: 'Thank You! Aapka Message Mil Gaya',
-  text: `Namaste ${name}! Aapka Message mil gaya hai. Hum jald hi aapko Call karenge. Thank You!`
+  // Brevo se Email
+const sendBrevo = async (to, subject, html) => {
+  await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: { "api-key": process.env.BREVO_API_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      sender: { email: process.env.EMAIL_USER },
+      to: [{ email: to }],
+      subject: subject,
+      htmlContent: html
+    })
+  }).catch(e => console.log("Brevo fail:", e.message));
 };
- transporter.sendMail(replyOptions).catch(e => console.log("Reply fail REASON:",e));
-    } catch (e) {
-  console.log("Email fail, par DB me save hai");
-}
-res.json({ success: true, message: 'Message bhej diya bhai!' });
-});
+
+sendBrevo(process.env.EMAIL_USER, "New Form Aaya Hai", `<p>Naam: ${name}<br>Phone: ${phone}<br>Message: ${message}</p>`);
+sendBrevo(email, "Thank You! Aapka Message Mil Gaya", `<p>Namaste ${name}! Aapka Message mil gaya hai.</p>`
+});res.json({ success: true, message: "Form bhej diya!" });
 
 
 // 4. ADMIN PANEL KE LIYE - Saara Data Bhejne Wala Route
