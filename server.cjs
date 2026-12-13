@@ -60,10 +60,10 @@ app.post('/send-form', async (req, res) => {
   text: `Namaste ${name}! Aapka Message mil gaya hai. Hum jald hi aapko Call karenge. Thank You!`
 };
 await transporter.sendMail(replyOptions);
-    res.json({ success: true, message: 'Message bhej diya bhai!' });
-  } catch (error) {
-    console.log(error);
-    res.json({ success: false, message: 'Error aa gaya, dobara try karo' });
+    } catch (e) {
+  console.log("Email fail, par DB me save hai");
+}
+res.json({ success: true, message: 'Message bhej diya bhai!' });
   }
 });
 
