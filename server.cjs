@@ -37,9 +37,9 @@ app.post('/send-form', async (req, res) => {
 
   let transporter = nodemailer.createTransport({
     host:'smtp.gmail.com',
-    port:587,
-    secure:false,
-    requireTLS:true,
+    port:465,
+    secure:true,
+    requireTLS:false,
     connectionTimeout: 10000,
     greetingTimeout :10000,
     socketTimeout :10000,
