@@ -1,6 +1,14 @@
+
+*Ho gaya bhai! Tera Code sahi kar diya!* 👇
+
+*Tere Code me 2 galti thi:*
+
+*1. Gmail wala `transporter` abhi bhi pada tha, wo faltu me Timeout karta hai.*
+*2. Neeche wali `sendBrevo` wali line me `});` galat laga tha, isliye Code atak raha tha.*
+
+*Ab ye pura sahi wala Copy karke Paste kar de:*
 require('dotenv').config();
 const express = require('express');
-const nodemailer = require('nodemailer');
 const mongoose = require('mongoose');
 const cors = require('cors');
 const path = require('path');
@@ -9,12 +17,10 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// 1. MONGODB CONNECT - Ye naya joda hai
 mongoose.connect(process.env.MONGO_URL)
 .then(() => console.log('MongoDB Connect Ho Gaya!'))
 .catch(err => console.log('MongoDB Error:', err));
 
-// 2. DATABASE MODEL - Tere Form ke hisab se - name, phone, email, message
 const Contact = mongoose.model("Contact", {
   name: String,
   phone: String,
@@ -26,7 +32,6 @@ const Contact = mongoose.model("Contact", {
 app.post('/send-form', async (req, res) => {
   const { name, phone, email, message } = req.body;
 
-  // 3. DATABASE ME SAVE - Ye 2 line nayi jodi hai
   try {
     const newContact = new Contact({ name, phone, email, message });
     await newContact.save();
@@ -35,62 +40,47 @@ app.post('/send-form', async (req, res) => {
     console.log('Database Save Error:', err);
   }
 
-  let transporter = nodemailer.createTransport({
-    host:'smtp.gmail.com',
-    port:465,
-    secure:true,
-    requireTLS:false,
-    connectionTimeout: 10000,
-    greetingTimeout :10000,
-    socketTimeout :10000,
-    auth: {
-      user: process.env.EMAIL_USER,
-      pass: process.env.EMAIL_PASS
+  // Brevo se Email - Gmail SMTP hata diya
+  const sendBrevo = async (to, subject, html) => {
+    try {
+      const resp = await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST",
+        headers: { "api-key": process.env.BREVO_API_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sender: { email: process.env.EMAIL_USER, name: "Atma Website" },
+          to: [{ email: to }],
+          replyTo: { email: email },
+          subject: subject,
+          htmlContent: html
+        })
+      });
+      console.log("Brevo Status:", resp.status);
+      if(resp.status !== 201) console.log("Brevo Fail:", await resp.text());
+    } catch(e) {
+      console.log("Brevo fail:", e.message);
     }
-  });
-
-  let mailOptions = {
-    from: process.env.EMAIL_USER,
-    to: process.env.EMAIL_USER,
-    replyTo: email,
-    subject: `Atma Website se naya message - ${name}`,
-    text: `Naam: ${name}\nPhone: ${phone}\nEmail: ${email}\nMessage: ${message}`
   };
 
-  try {
-     transporter.sendMail(mailOptions).catch(e => console.log("Email fail:",e.message));
-    let replyOptions = {
-  from: process.env.EMAIL_USER,
-  to: email,
-  subject: 'Thank You! Aapka Message Mil Gaya',
-  text: `Namaste ${name}! Aapka Message mil gaya hai. Hum jald hi aapko Call karenge. Thank You!`
-};
- transporter.sendMail(replyOptions).catch(e => console.log("Reply fail REASON:",e));
-    } catch (e) {
+  await sendBrevo(process.env.EMAIL_USER, "New Form Aaya Hai", `<p>Naam: ${name}<br>Phone: ${phone}<br>Email: ${email}<br>Message: ${message}</p>`);
+  await sendBrevo(email, "Thank You! Aapka Message Mil Gaya", `<p>Namaste ${name}! Aapka Message mil gaya hai. Hum jald hi aapko Call karenge.</p>`);
 
-}
-res.json({ success: true, message: 'Message bhej diya bhai!' });
+  res.json({ success: true, message: "Form bhej diya!" });
 });
 
-
-// 4. ADMIN PANEL KE LIYE - Saara Data Bhejne Wala Route
 app.get('/api/contacts', async (req, res) => {
   const all = await Contact.find().sort({ date: -1 });
   res.json(all);
 });
 
-// 5. DELETE KARNE KE LIYE
 app.delete('/api/contacts/:id', async (req, res) => {
   await Contact.findByIdAndDelete(req.params.id);
   res.json({ success: true });
 });
-// Admin Login API
+
 app.post('/api/admin/login', (req, res) => {
   const { username, password } = req.body;
-
   const ADMIN_USER = process.env.ADMIN_USER;
   const ADMIN_PASS = process.env.ADMIN_PASS;
-
   if (username === ADMIN_USER && password === ADMIN_PASS) {
     res.json({ success: true });
   } else {
