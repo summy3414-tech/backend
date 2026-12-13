@@ -1,4 +1,3 @@
-
 require('dotenv').config();
 const express = require('express');
 const nodemailer = require('nodemailer');
@@ -58,23 +57,10 @@ app.post('/send-form', async (req, res) => {
     text: `Naam: ${name}\nPhone: ${phone}\nEmail: ${email}\nMessage: ${message}`
   };
 
-  // Brevo se Email
-const sendBrevo = async (to, subject, html) => {
-  await fetch("https://api.brevo.com/v3/smtp/email", {
-    method: "POST",
-    headers: { "api-key": process.env.BREVO_API_KEY, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      sender: { email: process.env.EMAIL_USER },
-      to: [{ email: to }],
-      subject: subject,
-      htmlContent: html
-    })
-  }).catch(e => console.log("Brevo fail:", e.message));
-};
-
-sendBrevo(process.env.EMAIL_USER, "New Form Aaya Hai", `<p>Naam: ${name}<br>Phone: ${phone}<br>Message: ${message}</p>`);
-sendBrevo(email, "Thank You! Aapka Message Mil Gaya", `<p>Namaste ${name}! Aapka Message mil gaya hai.</p>`
-});res.json({ success: true, message: "Form bhej diya!" });
+  
+}
+res.json({ success: true, message: 'Message bhej diya bhai!' });
+});
 
 
 // 4. ADMIN PANEL KE LIYE - Saara Data Bhejne Wala Route
