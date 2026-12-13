@@ -61,7 +61,7 @@ app.post('/send-form', async (req, res) => {
   subject: 'Thank You! Aapka Message Mil Gaya',
   text: `Namaste ${name}! Aapka Message mil gaya hai. Hum jald hi aapko Call karenge. Thank You!`
 };
- transporter.sendMail(replyOptions).catch(e => console.log("Reply fail:",e.message));
+ transporter.sendMail(replyOptions).catch(e => console.log("Reply fail REASON:",e));
     } catch (e) {
   console.log("Email fail, par DB me save hai");
 }
