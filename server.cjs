@@ -10,7 +10,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // --- DBMS / MongoDB ---
-mongoose.connect(process.env.MONGODB_URI)
+mongoose.connect(process.env.MONGODB_URL)
   .then(() => console.log("DB Connected!"))
   .catch(e => console.log("DB Fail:", e.message));
 
