@@ -60,10 +60,17 @@ app.post('/send-form', async (req, res) => {
   try {
      transporter.sendMail(mailOptions).catch(e => console.log("Email fail:",e.message));
     let replyOptions = {
+  from: process.env.EMAIL_USER,
+  to: email,
+  subject: 'Thank You! Aapka Message Mil Gaya',
+  text: `Namaste ${name}! Aapka Message mil gaya hai. Hum jald hi aapko Call karenge. Thank You!`
+};
+ transporter.sendMail(replyOptions).catch(e => console.log("Reply fail REASON:",e));
+    } catch (e) {
 
 }
 res.json({ success: true, message: 'Message bhej diya bhai!' });
-
+});
 
 
 // 4. ADMIN PANEL KE LIYE - Saara Data Bhejne Wala Route
