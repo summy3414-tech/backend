@@ -1,12 +1,4 @@
 
-*Ho gaya bhai! Tera Code sahi kar diya!* 👇
-
-*Tere Code me 2 galti thi:*
-
-*1. Gmail wala `transporter` abhi bhi pada tha, wo faltu me Timeout karta hai.*
-*2. Neeche wali `sendBrevo` wali line me `});` galat laga tha, isliye Code atak raha tha.*
-
-*Ab ye pura sahi wala Copy karke Paste kar de:*
 require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
