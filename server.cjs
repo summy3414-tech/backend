@@ -52,12 +52,12 @@ app.post('/send-form', async (req, res) => {
       console.log("Brevo fail:", e.message);
     }
   }
-});
+
 res.json({ success: true, message: "Form bhej diya!" });
 
 sendBrevo(process.env.EMAIL_USER, "New Form Submitted", `<p>Naam: ${name}<br>Phone: ${phone}<br>Email: ${email}<br>Message: ${message}</p>`);
 sendBrevo(email, "Thank You! I got your message", `<p>Namaste ${name}! I Got Your Message.</p>`);
-
+});
 app.get('/api/contacts', async (req, res) => {
   const all = await Contact.find().sort({ date: -1 });
   res.json(all);
