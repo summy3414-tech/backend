@@ -64,8 +64,8 @@ await transporter.sendMail(replyOptions);
   console.log("Email fail, par DB me save hai");
 }
 res.json({ success: true, message: 'Message bhej diya bhai!' });
-  }
 });
+
 
 // 4. ADMIN PANEL KE LIYE - Saara Data Bhejne Wala Route
 app.get('/api/contacts', async (req, res) => {
