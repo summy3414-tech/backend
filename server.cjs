@@ -57,10 +57,13 @@ app.post('/send-form', async (req, res) => {
     text: `Naam: ${name}\nPhone: ${phone}\nEmail: ${email}\nMessage: ${message}`
   };
 
-  
+  try {
+     transporter.sendMail(mailOptions).catch(e => console.log("Email fail:",e.message));
+    let replyOptions = {
+
 }
 res.json({ success: true, message: 'Message bhej diya bhai!' });
-});
+
 
 
 // 4. ADMIN PANEL KE LIYE - Saara Data Bhejne Wala Route
